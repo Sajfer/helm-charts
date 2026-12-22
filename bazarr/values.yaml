@@ -129,6 +129,14 @@ resources: {}
   #   memory: 128Mi
 
 # This is to setup the liveness and readiness probes more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+# Bazarr takes 30s or more to start listening, longer when it migrates its
+# database after an upgrade. Allow 5 minutes before the liveness probe applies.
+startupProbe:
+  httpGet:
+    path: /api/system/ping
+    port: http
+  periodSeconds: 5
+  failureThreshold: 60
 livenessProbe:
   httpGet:
     path: /api/system/ping
