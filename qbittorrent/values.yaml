@@ -194,7 +194,7 @@ vpn:
   enabled: true
   image:
     repository: ghcr.io/qdm12/gluetun
-    tag: v3.41.3
+    tag: v3.41.4
     pullPolicy: IfNotPresent
   # Defaults for running gluetun in the cluster. Put provider settings in
   # extraEnv and the WireGuard private key in envFrom.
